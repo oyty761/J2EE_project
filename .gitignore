@@ -19,9 +19,6 @@ Thumbs.db
 # Logs
 *.log
 
-# 敏感配置（含密钥），不上传
-backend/src/main/resources/application.yml
-
 # Node (if any frontend)
 node_modules/
 dist/

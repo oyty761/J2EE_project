@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-compass-backend
+  datasource:
+    # 本地 MySQL 8.0+，先执行 database/init.sql 建库建表
+    url: jdbc:mysql://127.0.0.1:3306/campus_compass?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: <YOUR_MYSQL_PASSWORD> # 修改为本机 MySQL 密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: GMT+8
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 学校大模型（ChatECNU，OpenAI 兼容格式）
+llm:
+  base-url: https://chat.ecnu.edu.cn/open/api/v1
+  # 生产环境建议改用环境变量注入：${LLM_API_KEY:}
+  api-key: <YOUR_LLM_API_KEY>
+  model: ecnu-plus
+  timeout-seconds: 30
